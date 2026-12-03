@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite3
+*.db
+.pytest_cache/
+.mypy_cache/
+data/
+backups/
+.agents/
+.aws/
+.codex/
+HANDOFF.md
