@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Õpetaja ülesanded · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<section class="form-heading">
+  <h1>Õpetaja ülesanded</h1>
+  <p>Siin on tundidest eraldi salvestatud õpetaja järeltegevused. Need ei lähe õpilase kodutööde nimekirja.</p>
+</section>
+{% if tasks %}
+  <section class="task-inbox" aria-label="Salvestatud õpetaja ülesanded">
+    {% for item in tasks %}
+    <article class="panel teacher-task-row{% if item.completed %} is-complete{% endif %}">
+      <form class="teacher-task-status" method="post" action="{{ url_for('update_teacher_task_status') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="lesson_file" value="{{ item.lesson_file }}">
+        <input type="hidden" name="task_index" value="{{ item.task_index }}">
+        <button class="completion-button" type="submit" aria-label="{% if item.completed %}Võta tehtud märge maha{% else %}Märgi tehtuks{% endif %}: {{ item.task }}">{% if item.completed %}✓{% else %}○{% endif %}</button>
+      </form>
+      <div>
+        <p class="task-meta">{{ item.lesson_date|format_date_et }}{% if item.student_id %} · {{ item.student_id }}{% endif %}</p>
+        <p class="teacher-task-text">{{ item.task }}</p>
+        <p class="task-status-label">{% if item.completed %}Tehtud · klõpsa oleku muutmiseks{% else %}Pooleli · klõpsa märkimiseks{% endif %}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <div class="notice">Õpetaja ülesandeid veel pole. Need lisanduvad siis, kui salvestad tunni ülevaates õpetaja ülesande.</div>
+  <a class="button" href="{{ url_for('lesson_form') }}">Lisa tund</a>
+{% endif %}
+{% endblock %}

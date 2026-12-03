@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Taotle õpetajakontot · Muusikaharjutuste planeerija{% endblock %}
+{% block og_title %}Loo õpetajakonto · Muusikaharjutuste planeerija{% endblock %}
+{% block og_description %}AI aitab muusikatunni kirjeldusest luua tunnikokkuvõtte ja õpilasele harjutuskaardid.{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('login') }}">← Tagasi sisselogimise juurde</a>
+<section class="form-heading">
+  <p class="eyebrow">ÕPETAJA KONTO</p>
+  <h1>Taotle kontot</h1>
+  <p>Sinu taotluse kinnitab enne kasutamise alustamist rakenduse haldaja.</p>
+</section>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form class="panel form-stack auth-form" method="post">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <label>Kuvatav nimi<input name="display_name" autocomplete="name" maxlength="80" value="{{ form.display_name }}" required></label>
+  <label>Kontakt e-post<input type="email" name="contact_email" autocomplete="email" maxlength="254" value="{{ form.contact_email }}" required></label>
+  <label>Kasutajatunnus<input name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" value="{{ form.username }}" required></label>
+  <label>Tutvustus või soovitaja <span class="optional">(valikuline)</span><textarea name="request_note" rows="2" maxlength="300">{{ form.request_note }}</textarea><small>Lisa lühidalt, kuidas saan sinu õpetajataotlust kinnitada.</small></label>
+  <label>Parool<input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+  <label>Korda parooli<input type="password" name="password_confirm" autocomplete="new-password" minlength="10" required></label>
+  <p class="privacy-note">Kinnituse ootel konto ei pääse õpilastele, tundidele ega AI funktsioonidele ligi. Taotluse nimi ja kontaktandmed on nähtavad ainult rakenduse haldajale ega lähe AI päringusse. Kinnituse olekut saab kontrollida rakenduses; e-kirja praegu ei saadeta.</p>
+  <button class="button" type="submit">Saada taotlus</button>
+</form>
+{% endblock %}

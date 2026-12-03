@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Uus tund · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<section class="form-heading">
+  <h1>Lisa tunni kirjeldus</h1>
+  <p>Kirjuta vabalt, mida tunnis tegite. AI pakub kokkuvõtte ja võimaliku kodutöö; enne salvestamist saad kõike muuta.</p>
+</section>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form class="panel form-stack" method="post" action="{{ url_for('create_lesson_draft') }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <div class="two-col">
+    <label>Õpilane
+      <select name="student_id" required {% if not students %}disabled{% endif %}>
+        <option value="">Vali õpilane</option>
+        {% for student in students %}<option value="{{ student.id }}" {% if student_id == student.id %}selected{% endif %}>{{ student.display_name }} · @{{ student.username }}</option>{% endfor %}
+      </select>
+      <small>Eesnimi salvestub tunnikirjes, kuid seda ei lisata AI-päringusse. Nime mainimine tunnimärkmikus blokeerib AI-päringu.</small>
+    </label>
+    <label>Tunni kuupäev
+      <input type="date" name="lesson_date" value="{{ lesson_date }}" required>
+    </label>
+  </div>
+  <label>Tunni märkmik
+    <textarea name="note" rows="9" placeholder="Näiteks: kordasime C-duuri, võtsime harjutuslehe lk 7..." required>{{ note }}</textarea>
+  </label>
+  <p class="privacy-note">Tunni kirjeldus saadetakse mustandi koostamiseks OpenAI API-le. Ära lisa õpilase nime, kontakt- ega muid teda tuvastavaid andmeid. Rakendus blokeerib valitud õpilase nime ja levinud isikuandmete vormid, kuid ei pruugi ära tunda kõiki kaudseid vihjeid.</p>
+  {% if students %}
+  <button class="button" type="submit">Koosta mustand <span aria-hidden="true">→</span></button>
+  {% else %}
+  <div class="notice">Enne tunni lisamist loo õpilase konto ja seo see kutsekoodiga.</div>
+  <a class="button" href="{{ url_for('students_page') }}">Ava õpilaste vaade</a>
+  {% endif %}
+</form>
+{% endblock %}

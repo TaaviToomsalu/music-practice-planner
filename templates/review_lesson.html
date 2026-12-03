@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Vaata tund üle · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('lesson_form') }}">← Tagasi tunni sisestamise juurde</a>
+<section class="form-heading">
+  <h1>Vaata tund üle</h1>
+  <p>Õpilane: <strong>{{ student_name }}</strong></p>
+  <p>Korrigeeri kokkuvõtet, kui vaja. Vali kodutööks ainult need ülesanded, mille õpilane päriselt kaasa saab.</p>
+</section>
+<form class="form-stack" method="post" action="{{ url_for('save_reviewed_lesson') }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="student_id" value="{{ student_id }}">
+  <input type="hidden" name="lesson_date" value="{{ lesson_date }}">
+  <input type="hidden" name="note" value="{{ note }}">
+  <input type="hidden" name="draft_json" value='{{ draft.model_dump_json() }}'>
+  <section class="panel form-stack">
+    <div class="section-title"><span class="step">1</span><div><h2>Tunni kokkuvõte</h2><p>AI loodud faktipõhine kokkuvõte; saad seda muuta.</p></div></div>
+    <label class="sr-only" for="lesson_summary">Tunni kokkuvõte</label>
+    <textarea id="lesson_summary" name="lesson_summary" rows="5">{{ draft.lesson_summary }}</textarea>
+  </section>
+  <section class="panel form-stack">
+    <div class="section-title"><span class="step">2</span><div><h2>Kodutöö ülesanded</h2><p>Märkeruuduga vali need, mida õpilaselt harjutada ootad. Saad teksti enne salvestamist muuta.</p></div></div>
+    {% if draft.practice_suggestions %}
+      {% for task in draft.practice_suggestions %}
+      <article class="task-edit">
+        <label class="task-check">
+          <input type="checkbox" name="approve_{{ loop.index0 }}" {% if task.basis == 'explicit' %}checked{% endif %}>
+          <span><strong>Lisa kodutööks</strong><small>{% if task.basis == 'explicit' %}Õpetaja märkmetes selgesõnaliselt määratud{% else %}AI soovitus tunni tegevuse põhjal{% endif %}</small></span>
+        </label>
+        <label>Ülesande pealkiri<input name="title_{{ loop.index0 }}" value="{{ task.title }}"></label>
+        <label>Juhis õpilasele<textarea name="instructions_{{ loop.index0 }}" rows="2">{{ task.instructions }}</textarea></label>
+        <p class="source-line">Lähtus tunnitegevusest: {{ task.source_activity }}</p>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p>AI ei pakkunud harjutusülesandeid. Saad tunni siiski salvestada.</p>
+    {% endif %}
+  </section>
+  <section class="panel form-stack">
+    <div class="section-title"><span class="step">3</span><div><h2>Õpetaja ülesanded</h2><p>Need salvestatakse õpetaja tööde hulka ega ilmu õpilase kodutööde valikusse.</p></div></div>
+    {% if draft.teacher_tasks %}
+      {% for task in draft.teacher_tasks %}
+      <article class="task-edit">
+        <label class="task-check">
+          <input type="checkbox" name="teacher_task_{{ loop.index0 }}" checked>
+          <span><strong>Salvesta õpetaja ülesandena</strong><small>Õpetaja saab selle järgmise tunni eel üle vaadata.</small></span>
+        </label>
+        <label>Ülesanne<textarea name="teacher_task_text_{{ loop.index0 }}" rows="2">{{ task }}</textarea></label>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p>Tunni kirjeldusest ei leitud selgesõnalist õpetaja ülesannet.</p>
+    {% endif %}
+  </section>
+  {% if draft.questions_for_teacher %}
+  <section class="panel"><h2>Lahtised küsimused</h2><ul>{% for question in draft.questions_for_teacher %}<li>{{ question }}</li>{% endfor %}</ul></section>
+  {% endif %}
+  <button class="button" type="submit">Salvesta tund <span aria-hidden="true">→</span></button>
+</form>
+{% endblock %}

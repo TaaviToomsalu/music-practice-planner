@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}API kasutus · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<p class="eyebrow">ADMINISTREERIMINE</p>
+<h1>API kasutus</h1>
+<p class="lead">Õpetajate AI päringute ja tokenite koond. Arvestus käib UTC kalendrikuu järgi.</p>
+<form class="panel form-stack" method="get">
+  <label for="month">Kuu</label>
+  <div class="inline-form">
+    <input id="month" name="month" type="month" value="{{ usage_month }}" required>
+    <button class="button button-secondary" type="submit">Näita</button>
+  </div>
+</form>
+<section class="stats-grid" aria-label="Kuu kogusummad">
+  <article class="stat-card"><span>Päringud</span><strong>{{ usage.requests }}</strong></article>
+  <article class="stat-card"><span>Sisendtokenid</span><strong>{{ "{:,}".format(usage.input_tokens).replace(",", " ") }}</strong></article>
+  <article class="stat-card"><span>Väljundtokenid</span><strong>{{ "{:,}".format(usage.output_tokens).replace(",", " ") }}</strong></article>
+</section>
+<section class="panel">
+  <h2>Õpetajate kasutus</h2>
+  {% if usage.rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Õpetaja</th><th>Mudel</th><th>Päringuid</th><th>Sisendtokeneid</th><th>Väljundtokeneid</th></tr></thead>
+    <tbody>{% for row in usage.rows %}
+      <tr><td>{{ row.display_name }} <span class="muted">({{ row.username }})</span></td><td>{{ row.model }}</td><td>{{ row.request_count }}</td><td>{{ "{:,}".format(row.input_tokens).replace(",", " ") }}</td><td>{{ "{:,}".format(row.output_tokens).replace(",", " ") }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>Valitud kuul pole API kasutust registreeritud.</p>{% endif %}
+</section>
+<p class="muted">Salvestame ainult õpetajakonto, mudeli, päringute arvu ning sisend- ja väljundtokenite kogused. Tunnikirjeldusi ega õpilaste andmeid kasutusstatistikasse ei lisata. Rahalist kulu siin veel ei arvutata.</p>
+{% endblock %}

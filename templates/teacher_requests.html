@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Õpetajate taotlused · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<section class="form-heading">
+  <h1>Õpetajate taotlused</h1>
+  <p>Kinnita ainult õpetajad, kelle isikus oled kindel. Taotleja ei saa enne kinnitamist rakendust kasutada.</p>
+</section>
+{% if message == 'approved' %}<div class="notice notice-success">Õpetajakonto on kinnitatud.</div>{% elif message == 'rejected' %}<div class="notice">Taotlus lükati tagasi ja taotleja kontoandmed kustutati.</div>{% endif %}
+{% if requests %}
+  <section class="lesson-list" aria-label="Ootel õpetajataotlused">
+    {% for item in requests %}
+    <article class="panel lesson-card">
+      <p class="task-meta">Taotletud {{ item.created_at|format_date_et(true) }}</p>
+      <h2>{{ item.display_name }} <span class="task-meta">@{{ item.username }}</span></h2>
+      <p><a href="mailto:{{ item.contact_email }}">{{ item.contact_email }}</a></p>
+      {% if item.request_note %}<p>{{ item.request_note }}</p>{% endif %}
+      <div class="button-row">
+        <form method="post" action="{{ url_for('approve_teacher', user_id=item.id) }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <button class="button" type="submit">Kinnita õpetaja</button>
+        </form>
+        <form method="post" action="{{ url_for('reject_teacher', user_id=item.id) }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <button class="button button-secondary" type="submit">Lükka tagasi</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+{% else %}<div class="notice">Ootel õpetajataotlusi pole.</div>{% endif %}
+{% endblock %}

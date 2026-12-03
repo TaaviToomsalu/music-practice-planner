@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Logi sisse · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<section class="success-panel auth-panel">
+  <p class="eyebrow">MUUSIKATUNNID JA HARJUTAMINE</p>
+  <h1>Logi sisse</h1>
+  <p>Jätka oma õpetaja- või õpilaskontoga.</p>
+  {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+  <form class="form-stack" method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Kasutajatunnus<input name="username" autocomplete="username" required autofocus></label>
+    <label>Parool<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="button" type="submit">Logi sisse</button>
+  </form>
+  <p class="auth-switch">Õpilase konto loomiseks on vaja õpetajalt saadud kutsekoodi. <a href="{{ url_for('register') }}">Loo konto</a></p>
+  <p class="auth-switch">Oled õpetaja? <a href="{{ url_for('teacher_register') }}">Taotle õpetajakontot</a></p>
+</section>
+{% endblock %}

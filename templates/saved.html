@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Valmis · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<section class="success-panel">
+  <h1>Valmis!</h1>
+  <div class="button-row">
+    <a class="button" href="{{ url_for('home') }}">Avalehele</a>
+    {% if current_user.role == 'student' %}
+    <a class="button button-secondary" href="{{ url_for('practice_form') }}">Harjutuslogi</a>
+    <a class="button button-secondary" href="{{ url_for('practice_history_page') }}">Harjutamise ajalugu</a>
+    {% else %}
+    <a class="button button-secondary" href="{{ url_for('lesson_form') }}">Lisa järgmine tund</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

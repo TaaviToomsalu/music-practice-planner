@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Taotlus ootel · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<section class="success-panel auth-panel">
+  <p class="eyebrow">ÕPETAJA KONTO</p>
+  <h1>Taotlus on ootel</h1>
+  <p>Sinu konto aktiveeritakse pärast haldaja kinnitust. Kuni selle ajani ei ole õpilaste, tundide ega AI funktsioonid kasutatavad.</p>
+  <p>Kinnitamisest e-kirja praegu ei saadeta. Kui konto on kinnitatud, värskenda seda lehte või logi uuesti sisse.</p>
+  <div class="button-row">
+    <a class="button button-secondary" href="{{ url_for('account_pending') }}">Kontrolli staatust</a>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button class="button" type="submit">Logi välja</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Tunnid · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<section class="form-heading">
+  <h1>Tunnid</h1>
+  <p>Vaata salvestatud tundide kokkuvõtteid ja kodutöid. Ava tund, kui soovid kirjet muuta.</p>
+</section>
+{% if students %}
+<form class="panel lesson-filter" method="get" action="{{ url_for('teacher_lessons_page') }}">
+  <label for="student-filter">Õpilane</label>
+  <div class="lesson-filter-controls">
+    <select id="student-filter" name="student_id">
+      <option value="">Kõik õpilased</option>
+      {% for student in students %}
+      <option value="{{ student.id }}" {% if selected_student_id == student.id %}selected{% endif %}>{{ student.display_name }}</option>
+      {% endfor %}
+    </select>
+    <button class="button button-secondary" type="submit">Filtreeri</button>
+    {% if selected_student_id %}<a class="filter-reset" href="{{ url_for('teacher_lessons_page') }}">Näita kõiki</a>{% endif %}
+  </div>
+</form>
+{% endif %}
+{% if lessons %}
+  <section class="lesson-list" aria-label="Salvestatud tunnid">
+    {% for lesson in lessons %}
+    <article class="panel lesson-card">
+      <div class="lesson-card-heading">
+        <div>
+          <p class="task-meta">{{ lesson.lesson_date|format_date_et }}</p>
+          <h2>{{ lesson.student_name }}</h2>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('edit_teacher_lesson', filename=lesson.filename) }}">Ava ja muuda</a>
+      </div>
+      {% if lesson.lesson_summary %}<p>{{ lesson.lesson_summary }}</p>{% endif %}
+      {% if lesson.practice_tasks %}
+      <div class="lesson-task-list">
+        <strong>Kodutööd</strong>
+        <ul>{% for task in lesson.practice_tasks %}<li>{{ task.title }}</li>{% endfor %}</ul>
+      </div>
+      {% else %}<p class="task-meta">Kodutöid pole lisatud.</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+{% else %}
+  {% if selected_student_id %}
+  <div class="notice">Selle õpilase tunde veel pole.</div>
+  {% else %}
+  <div class="notice">Salvestatud tunde veel pole.</div>
+  <a class="button" href="{{ url_for('lesson_form') }}">Lisa tund</a>
+  {% endif %}
+{% endif %}
+{% endblock %}

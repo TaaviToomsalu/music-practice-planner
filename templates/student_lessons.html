@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Minu tunnid · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<section class="form-heading">
+  <h1>Minu tunnid</h1>
+  <p>Siin näed õpetaja salvestatud tunnikokkuvõtteid ja sulle antud kodutöid.</p>
+</section>
+{% if lessons %}
+  <section class="lesson-list" aria-label="Minu tunnid">
+    {% for lesson in lessons %}
+    <article class="panel lesson-card">
+      <div class="lesson-card-heading"><h2>{{ lesson.lesson_date|format_date_et }}</h2></div>
+      {% if lesson.lesson_summary %}<p>{{ lesson.lesson_summary }}</p>{% endif %}
+      {% if lesson.practice_tasks %}
+      <div class="lesson-task-list">
+        <strong>Kodutööd</strong>
+        <ul>{% for task in lesson.practice_tasks %}<li><strong>{{ task.title }}</strong>{% if task.instructions %}<span>{{ task.instructions }}</span>{% endif %}</li>{% endfor %}</ul>
+      </div>
+      {% else %}<p class="task-meta">Kodutöid pole lisatud.</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <div class="notice">Salvestatud tunde veel pole.</div>
+  <a class="button" href="{{ url_for('practice_form') }}">Lisa harjutamine</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Avaleht · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">AVALEHT</p>
+  <h1>Tunnid ja harjutamine</h1>
+  <p class="lead">Vaata õpetaja lisatud tundide kokkuvõtteid või märgi üles tänane harjutamine.</p>
+</section>
+<section class="choice-grid" aria-label="Õpilase tegevused">
+  <a class="choice-card" href="{{ url_for('student_lessons_page') }}">
+    <span class="card-icon">♫</span>
+    <h2>Vaata tunde</h2>
+    <p>Vaata tundide kokkuvõtteid ja sulle antud kodutöid.</p>
+    <span class="text-link">Ava tunnid <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="choice-card" href="{{ url_for('practice_form') }}">
+    <span class="card-icon">♬</span>
+    <h2>Lisa harjutamine</h2>
+    <p>Märgi, mida harjutasid ja kui kaua.</p>
+    <span class="text-link">Lisa harjutamine <span aria-hidden="true">→</span></span>
+  </a>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">MUUSIKATUNNID JA HARJUTAMINE</p>
+  <h1>Väike abiline tundide ja koduse harjutamise jaoks.</h1>
+  <p class="lead">Õpetaja saab tunnist teha selge kokkuvõtte ja kinnitada kodused ülesanded. Õpilane märgib, mida ta harjutas.</p>
+</section>
+<section class="choice-grid" aria-label="Vali töövoog">
+  <a class="choice-card" href="{{ url_for('lesson_form') }}">
+    <span class="card-icon">♫</span>
+    <p class="eyebrow">ÕPETAJA</p>
+    <h2>Lisa tunni kirjeldus</h2>
+    <p>AI koostab kokkuvõtte ja ülesannete mustandi. Sina vaatad need enne salvestamist üle.</p>
+    <span class="text-link">Alusta <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="choice-card" href="{{ url_for('students_page') }}">
+    <span class="card-icon">♬</span>
+    <p class="eyebrow">ÕPILASED</p>
+    <h2>Halda õpilaskontosid</h2>
+    <p>Loo ühekordsed kutsekoodid ja vaata sinu kontoga seotud õpilasi.</p>
+    <span class="text-link">Ava õpilaste vaade <span aria-hidden="true">→</span></span>
+  </a>
+</section>
+<p class="privacy-note"><strong>Andmed:</strong> tunnikirjeldus saadetakse mustandi loomiseks OpenAI API-le. Õpilaste eesnimed ja kontod jäävad rakenduse andmehoidlasse ega lähe AI-päringusse.</p>
+{% endblock %}

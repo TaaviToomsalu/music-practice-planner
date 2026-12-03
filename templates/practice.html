@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Harjutuslogi · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<section class="form-heading">
+  <h1>Harjutamise logi</h1>
+  <p>Märgi, mida harjutasid ja kui kaua.</p>
+</section>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+{% if lesson_date %}
+  <p class="assignment-source">Ülesanded on tunnist kuupäevaga <strong>{{ lesson_date|format_date_et }}</strong>.</p>
+{% else %}
+  <div class="notice">Sulle pole veel kodutöö ülesandeid lisatud. Saad siiski lisada muu harjutamise.</div>
+{% endif %}
+<form class="panel form-stack" method="post" action="{{ url_for('practice_form') }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="save">
+  <div class="two-col">
+    <label>Harjutamise kuupäev<input type="date" name="practice_date" value="{{ practice_date or today }}" required></label>
+    <label>Kestus minutites<input type="number" min="1" step="1" name="duration_minutes" value="{{ duration }}" placeholder="20" required></label>
+  </div>
+  {% if tasks %}
+  <fieldset class="task-list">
+    <legend>Mida õpetaja antud ülesannetest harjutasid?</legend>
+    {% for task in tasks %}
+    <label class="task-option">
+      <input type="checkbox" name="task_indices" value="{{ loop.index0 }}">
+      <span><strong>{{ task.title }}</strong><small>{{ task.instructions }}</small></span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+  <label>Muu harjutamine <span class="optional">valikuline</span>
+    <textarea name="additional_activities" rows="3" placeholder="Kas harjutasid veel midagi?">{{ additional_activities }}</textarea>
+  </label>
+  <label>Kuidas harjutamine läks? <span class="optional">valikuline</span>
+    <textarea name="reflection" rows="2" placeholder="Näiteks: käed kokku saamine oli keeruline">{{ reflection }}</textarea>
+  </label>
+  <button class="button" type="submit">Salvesta harjutamine <span aria-hidden="true">→</span></button>
+</form>
+<p class="history-link"><a href="{{ url_for('practice_history_page') }}">Vaata oma varasemaid harjutamisi →</a></p>
+{% endblock %}

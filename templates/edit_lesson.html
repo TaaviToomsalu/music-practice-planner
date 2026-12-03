@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Muuda tundi · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('teacher_lessons_page') }}">← Tagasi tundide juurde</a>
+<section class="form-heading">
+  <h1>Muuda tundi</h1>
+  <p>Õpilane: <strong>{{ lesson.student_name }}</strong></p>
+</section>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form class="form-stack" method="post">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <section class="panel form-stack">
+    <label>Tunni kuupäev<input type="date" name="lesson_date" value="{{ request.form.get('lesson_date', lesson.lesson_date) }}" required></label>
+    <label>Tunni kirjeldus<textarea name="lesson_note" rows="5">{{ request.form.get('lesson_note', lesson.lesson_note) }}</textarea></label>
+    <label>Tunni kokkuvõte<textarea name="lesson_summary" rows="5">{{ request.form.get('lesson_summary', lesson.lesson_summary) }}</textarea></label>
+  </section>
+  <section class="panel form-stack">
+    <div class="section-title"><span class="step">1</span><div><h2>Kodutöö ülesanded</h2><p>Muuda pealkirju ja juhiseid, eemalda ülesandeid või lisa uus.</p></div></div>
+    {% for task in lesson.practice_tasks %}
+    <article class="task-edit">
+      <label>Pealkiri<input name="practice_title_{{ loop.index0 }}" value="{{ request.form.get('practice_title_' ~ loop.index0, task.title) }}"></label>
+      <label>Juhis õpilasele<textarea name="practice_instructions_{{ loop.index0 }}" rows="2">{{ request.form.get('practice_instructions_' ~ loop.index0, task.instructions) }}</textarea></label>
+      <label class="remove-task"><input type="checkbox" name="remove_practice_{{ loop.index0 }}" {% if request.form.get('remove_practice_' ~ loop.index0) == 'on' %}checked{% endif %}> Eemalda ülesanne</label>
+    </article>
+    {% else %}<p>Ülesandeid pole lisatud.</p>{% endfor %}
+    <article class="task-edit">
+      <h3>Lisa uus kodutöö</h3>
+      <label>Pealkiri<input name="new_practice_title" value="{{ request.form.get('new_practice_title', '') }}"></label>
+      <label>Juhis õpilasele<textarea name="new_practice_instructions" rows="2">{{ request.form.get('new_practice_instructions', '') }}</textarea></label>
+    </article>
+  </section>
+  <section class="panel form-stack">
+    <div class="section-title"><span class="step">2</span><div><h2>Õpetaja ülesanded</h2><p>Need ei ilmu õpilase kodutööde nimekirja.</p></div></div>
+    {% for task in lesson.teacher_tasks %}
+    <article class="task-edit">
+      <label>Ülesanne<textarea name="teacher_task_{{ loop.index0 }}" rows="2">{{ request.form.get('teacher_task_' ~ loop.index0, task) }}</textarea></label>
+      <label class="remove-task"><input type="checkbox" name="remove_teacher_task_{{ loop.index0 }}" {% if request.form.get('remove_teacher_task_' ~ loop.index0) == 'on' %}checked{% endif %}> Eemalda ülesanne</label>
+    </article>
+    {% else %}<p>Õpetaja ülesandeid pole lisatud.</p>{% endfor %}
+    <label>Lisa uus õpetaja ülesanne<textarea name="new_teacher_task" rows="2">{{ request.form.get('new_teacher_task', '') }}</textarea></label>
+  </section>
+  <button class="button" type="submit">Salvesta muudatused</button>
+</form>
+{% endblock %}

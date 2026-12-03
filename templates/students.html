@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Õpilased · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">← Avaleht</a>
+<section class="form-heading">
+  <h1>Õpilased</h1>
+  <p>Loo õpilasele kutse. Ta saab konto luua sinu jagatud lingi või QR-koodi abil; soovi korral võib ta koodi ka käsitsi sisestada.</p>
+</section>
+{% if new_invite %}
+<section class="panel invite-panel">
+  <p class="eyebrow">JAGA ÕPILASEGA</p>
+  <h2>{{ new_invite.student_label }} · kutse</h2>
+  <p>Kutse kehtib kuni {{ new_invite.expires_at|format_date_et(true) }} UTC ja pärast kasutamist enam ei kehti.</p>
+  <div class="invite-share">
+    <img class="invite-qr" src="{{ new_invite.qr_data_uri }}" alt="QR-kood õpilase konto loomiseks">
+    <div class="invite-share-details">
+      <p>Õpilane saab skannida QR-koodi telefoni kaameraga või avada lingi.</p>
+      <a class="invite-link" id="invite-link" href="{{ new_invite.url }}">{{ new_invite.url }}</a>
+      <button class="button button-secondary" type="button" data-copy-target="invite-link" data-copy-status="invite-copy-status">Kopeeri kutselink</button>
+      <span class="copy-status" id="invite-copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <details class="manual-invite-code">
+    <summary>Kuva käsitsi sisestatava koodina</summary>
+    <code class="invite-code">{{ new_invite.code }}</code>
+  </details>
+</section>
+{% endif %}
+<form class="panel form-stack invite-form" method="post" action="{{ url_for('create_student_invite') }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <h2>Loo uus kutse</h2>
+  {% if invite_error %}<div class="alert" role="alert">{{ invite_error }}</div>{% endif %}
+  <label>Õpilase nimi <small>(õpetajale enda õpilaste eristamiseks)</small><input name="student_label" maxlength="40" required></label>
+  <button class="button" type="submit">Loo kutse</button>
+</form>
+{% if students %}
+<section class="student-list">
+  <h2>Sinu õpilased</h2>
+  {% for student in students %}
+  <article class="panel student-row"><strong>{{ student.display_name }}</strong><span>@{{ student.username }}</span></article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="notice">Õpilaskontosid pole veel loodud.</div>
+{% endif %}
+{% if invites %}
+<section class="student-list"><h2>Kasutamata kutsed</h2>
+  {% for invite in invites %}<article class="panel student-row"><strong>{{ invite.first_name }}</strong><span>Kehtib kuni {{ invite.expires_at|format_date_et(true) }} UTC</span></article>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}
