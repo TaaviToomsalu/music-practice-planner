@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Kinnita tunni kustutamine · Muusikaharjutuste planeerija{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('edit_teacher_lesson', filename=lesson.filename) }}">← Tagasi tunni muutmise juurde</a>
+<section class="form-heading">
+  <h1>Kustuta tund?</h1>
+  <p>Kas soovid kustutada {{ lesson.student_name }} tunni kuupäevaga {{ lesson.lesson_date|format_date_et }}?</p>
+</section>
+<section class="panel danger-zone">
+  <p>Tunni kirje ja sellega seotud kodutöö ülesanded kustutatakse jäädavalt. Õpilase harjutamise logid jäävad alles.</p>
+  <form method="post" action="{{ url_for('delete_teacher_lesson', filename=lesson.filename) }}">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="button button-danger" type="submit">Jah, kustuta tund</button>
+    <a class="button button-secondary" href="{{ url_for('edit_teacher_lesson', filename=lesson.filename) }}">Tühista</a>
+  </form>
+</section>
+{% endblock %}
