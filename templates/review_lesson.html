@@ -24,7 +24,7 @@
       {% for task in draft.practice_suggestions %}
       <article class="task-edit">
         <label class="task-check">
-          <input type="checkbox" name="approve_{{ loop.index0 }}" {% if task.basis == 'explicit' %}checked{% endif %}>
+          <input type="checkbox" name="approve_{{ loop.index0 }}" checked>
           <span><strong>Lisa kodutööks</strong><small>{% if task.basis == 'explicit' %}Õpetaja märkmetes selgesõnaliselt määratud{% else %}AI soovitus tunni tegevuse põhjal{% endif %}</small></span>
         </label>
         <label>Ülesande pealkiri<input name="title_{{ loop.index0 }}" value="{{ task.title }}"></label>
