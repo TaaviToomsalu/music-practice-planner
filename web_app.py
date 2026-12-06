@@ -517,6 +517,7 @@ def get_teacher_lesson(teacher_id: str, filename: str) -> tuple[Path, dict]:
     if not student:
         abort(404)
     lesson["student_name"] = student["display_name"]
+    lesson["filename"] = path.name
     lesson["practice_tasks"] = lesson.get("approved_practice", [])
     lesson["teacher_tasks"] = lesson.get("teacher_tasks", lesson.get("teacher_reminders", []))
     return path, lesson
@@ -603,6 +604,7 @@ def teacher_lessons_page():
         lessons=lessons,
         students=students,
         selected_student_id=selected_student_id,
+        deleted=request.args.get("deleted") == "1",
     )
 
 
@@ -686,6 +688,17 @@ def edit_teacher_lesson(filename: str):
     except OSError as exc:
         return f"Tunni salvestamine ebaõnnestus: {exc}", 500
     return redirect(url_for("teacher_lessons_page"))
+
+
+@app.post("/lessons/<filename>/delete")
+@teacher_required
+def delete_teacher_lesson(filename: str):
+    lesson_path, _lesson = get_teacher_lesson(g.user["id"], filename)
+    try:
+        lesson_path.unlink()
+    except OSError:
+        return "Tunni kustutamine ebaõnnestus.", 500
+    return redirect(url_for("teacher_lessons_page", deleted="1"))
 
 
 @app.post("/teacher-tasks/status")
