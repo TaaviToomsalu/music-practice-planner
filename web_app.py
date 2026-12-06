@@ -690,6 +690,13 @@ def edit_teacher_lesson(filename: str):
     return redirect(url_for("teacher_lessons_page"))
 
 
+@app.get("/lessons/<filename>/delete")
+@teacher_required
+def confirm_delete_teacher_lesson(filename: str):
+    _lesson_path, lesson = get_teacher_lesson(g.user["id"], filename)
+    return render_template("confirm_delete_lesson.html", lesson=lesson)
+
+
 @app.post("/lessons/<filename>/delete")
 @teacher_required
 def delete_teacher_lesson(filename: str):
