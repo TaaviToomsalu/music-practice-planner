@@ -76,6 +76,11 @@ input:focus, textarea:focus, select:focus { border-color: #639278; box-shadow: 0
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .button { min-height: 48px; padding: 12px 19px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; border: 0; border-radius: 9px; background: var(--green); color: #fff; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .16s ease, transform .16s ease; }
 .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+.button-danger { background: var(--danger); }
+.button-danger:hover { background: #7d2c25; }
+.danger-zone { max-width: 720px; margin-top: 24px; border-color: #ebc1bb; }
+.danger-zone h2 { margin: 0; color: var(--danger); }
+.danger-zone p { margin: 0; color: var(--muted); font-size: 14px; }
 .button-secondary { border: 1px solid #cbd8cd; background: #f8fbf7; color: var(--green); }
 .button-secondary:hover { background: var(--mint); color: var(--green-dark); }
 .alert { margin: 0 0 16px; padding: 13px 16px; border: 1px solid #ebc1bb; border-radius: 10px; background: #fff3f1; color: var(--danger); font-size: 14px; }
