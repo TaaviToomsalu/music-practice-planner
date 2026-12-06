@@ -5,6 +5,7 @@
   <h1>Tunnid</h1>
   <p>Vaata salvestatud tundide kokkuvõtteid ja kodutöid. Ava tund, kui soovid kirjet muuta.</p>
 </section>
+{% if deleted %}<div class="notice" role="status">Tund kustutati.</div>{% endif %}
 {% if students %}
 <form class="panel lesson-filter" method="get" action="{{ url_for('teacher_lessons_page') }}">
   <label for="student-filter">Õpilane</label>

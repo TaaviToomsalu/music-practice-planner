@@ -41,4 +41,12 @@
   </section>
   <button class="button" type="submit">Salvesta muudatused</button>
 </form>
+<section class="panel danger-zone">
+  <h2>Kustuta tund</h2>
+  <p>Tunni kirje ja sellega seotud ülesanded kustutatakse. Õpilase harjutamise logid jäävad alles.</p>
+  <form method="post" action="{{ url_for('delete_teacher_lesson', filename=lesson.filename) }}" onsubmit="return confirm('Kas kustutad selle tunni ja sellega seotud ülesanded? Seda ei saa rakenduses tagasi võtta.');">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="button button-danger" type="submit">Kustuta tund</button>
+  </form>
+</section>
 {% endblock %}
