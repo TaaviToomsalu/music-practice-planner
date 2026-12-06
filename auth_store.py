@@ -392,7 +392,8 @@ def list_students(teacher_id: str) -> list[dict]:
     with db_session() as db:
         rows = db.execute(
             "SELECT id, username, display_name, created_at FROM users "
-            "WHERE role = 'student' AND teacher_id = ? ORDER BY display_name COLLATE NOCASE",
+            "WHERE role = 'student' AND status = 'active' AND teacher_id = ? "
+            "ORDER BY display_name COLLATE NOCASE",
             (teacher_id,),
         ).fetchall()
     return [dict(row) for row in rows]
@@ -402,7 +403,7 @@ def get_student(teacher_id: str, user_id: str) -> dict | None:
     with db_session() as db:
         row = db.execute(
             "SELECT id, username, display_name FROM users "
-            "WHERE id = ? AND role = 'student' AND teacher_id = ?",
+            "WHERE id = ? AND role = 'student' AND status = 'active' AND teacher_id = ?",
             (user_id, teacher_id),
         ).fetchone()
     return dict(row) if row else None

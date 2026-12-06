@@ -464,6 +464,8 @@ def load_teacher_lessons(teacher_id: str) -> list[dict]:
             if lesson.get("teacher_id") != teacher_id:
                 continue
             student = auth_store.get_student(teacher_id, lesson.get("account_id", ""))
+            if lesson.get("account_id") and not student:
+                continue
             lesson["student_name"] = (
                 student["display_name"] if student else lesson.get("student_id", "")
             )
@@ -530,6 +532,10 @@ def load_teacher_tasks(teacher_id: str) -> list[dict[str, str | int | bool]]:
             except (OSError, json.JSONDecodeError):
                 continue
             if lesson.get("teacher_id") != teacher_id:
+                continue
+            if lesson.get("account_id") and not auth_store.get_student(
+                teacher_id, lesson.get("account_id", "")
+            ):
                 continue
             saved_tasks = lesson.get("teacher_tasks", lesson.get("teacher_reminders", []))
             completed = {
